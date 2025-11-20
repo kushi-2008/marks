@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+    <link rel="stylesheet" href="index.css"/>
+</head>
+<body onload="loadData()">
+    <header>STUDENT DIRECTORY</header>
+    <section>
+        <div id="studentdata"></div>
+    </section>
+    <footer>Copyrights @ 2025</footer>
+</body>
+<script>
+    const students = [
+        {id: "S001", name: "Dharani", S1: 88, S2:95, S3: 75, S4: 99, S5:77},
+        {id: "S002", name: "Meenakshi", S1: 87, S2:77, S3: 98, S4: 65, S5:47},
+        {id: "S003", name: "Divya", S1: 66, S2:35, S3: 85, S4: 98, S5:77},
+        {id: "S004", name: "Ragav", S1: 54, S2:89, S3: 75, S4: 36, S5:77},
+        {id: "S005", name: "Varun", S1: 99, S2:96, S3: 93, S4: 95, S5:88},
+        {id: "S006", name: "Ishiqa", S1: 78, S2:45, S3: 85, S4: 93, S5:67},
+        {id: "S007", name: "Srushti", S1: 90, S2:36, S3: 80, S4: 67, S5:77},
+        {id: "S008", name: "Gourav", S1: 98, S2:85, S3: 35, S4: 59, S5:77},
+        {id: "S009", name: "Srestha", S1: 38, S2:65, S3: 55, S4: 39, S5:47},
+        {id: "S010", name: "Isha", S1: 34, S2:65, S3: 75, S4: 59, S5:37},
+        {id: "S001", name: "Dharani", S1: 88, S2:95, S3: 75, S4: 99, S5:77},
+        {id: "S002", name: "Meenakshi", S1: 87, S2:77, S3: 98, S4: 65, S5:47},
+        {id: "S003", name: "Divya", S1: 66, S2:35, S3: 85, S4: 98, S5:77},
+        {id: "S004", name: "Ragav", S1: 54, S2:89, S3: 75, S4: 36, S5:77},
+        {id: "S005", name: "Varun", S1: 99, S2:96, S3: 93, S4: 95, S5:88},
+        {id: "S006", name: "Ishiqa", S1: 78, S2:45, S3: 85, S4: 93, S5:67},
+        {id: "S007", name: "Srushti", S1: 90, S2:36, S3: 80, S4: 67, S5:77},
+        {id: "S008", name: "Gourav", S1: 98, S2:85, S3: 35, S4: 59, S5:77},
+        {id: "S009", name: "Srestha", S1: 38, S2:65, S3: 55, S4: 39, S5:47},
+        {id: "S010", name: "Isha", S1: 34, S2:65, S3: 75, S4: 59, S5:37},
+        {id: "S005", name: "Varun", S1: 99, S2:96, S3: 93, S4: 95, S5:88},
+        {id: "S006", name: "Ishiqa", S1: 78, S2:45, S3: 85, S4: 93, S5:67},
+        {id: "S007", name: "Srushti", S1: 90, S2:36, S3: 80, S4: 67, S5:77},
+        {id: "S008", name: "Gourav", S1: 98, S2:85, S3: 35, S4: 59, S5:77},
+        {id: "S009", name: "Srestha", S1: 38, S2:65, S3: 55, S4: 39, S5:47},
+        {id: "S010", name: "Isha", S1: 34, S2:65, S3: 75, S4: 59, S5:37}
+    ];
+    function loadData(){
+        let stable = `<table>
+                        <thead>
+                            <tr>
+                                <th style="width:50px">S#</th>
+                                <th style="width:100px">Student ID</th>
+                                <th style="width:200px">Student Name</th>
+                                <th style="width:75px">S1</th>
+                                <th style="width:75px">S2</th>
+                                <th style="width:75px">S3</th>
+                                <th style="width:75px">S4</th>
+                                <th style="width:75px">S5</th>
+                                <th style="width:75px">Total</th>
+                                <th style="width:75px">AVG</th>
+                                <th style="width:75px">Grade</th>
+                                <th></th>
+                            </tr>
+                        </thead>`;
+        for(i=0; i<students.length; i++){
+           const student = students[i];
+           const total = student.S1 + student.S2 + student.S3 + student.S4 + student.S5;
+           const avg = total / 5;
+            
+           let grade ="";
+           if(avg >=90) grade ="A+";
+           else if(avg>=80) grade ="A";
+           else if(avg>=70) grade ="B";
+           else if(avg>=60) grade ="C";
+           else  grade ="Fail";
+
+           stable +=`<tr>
+                        <td>${i+1}</td>
+                        <td>${student.id}</td>
+                        <td style="text-align:left">${student.name}</td>
+                        <td>${student.S1}</td>
+                        <td>${student.S2}</td>
+                        <td>${student.S3}</td>
+                        <td>${student.S4}</td>
+                        <td>${student.S5}</td>
+                        <td>${total}</td>
+                        <td>${avg}</td>
+                        <td>${grade}</td>
+                        <td></td>
+                    </tr>`;
+        }
+        stable +=`</table>`;
+        studentdata.innerHTML = stable;               
+    }
+
+</script>
+</html>

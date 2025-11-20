@@ -1,0 +1,48 @@
+html, body{
+    margin:0%;
+    height: 100%;
+    font-family:cursive;
+    font-size: 10pt;
+    background: pink;
+}
+header{
+    height: 50px;
+    line-height:50px;
+    background: violet;
+    color: black;
+    font-size: 10pt;
+    font-weight: bold;
+}
+footer{
+    height:30px;
+    line-height: 30px;
+    background: violet;
+    color:black;
+    font-size: 8pt;
+    text-align:center;
+}
+section{
+    height: calc(100% - 80px);
+    overflow: auto;
+
+}
+section table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+section table thead{
+    background: purple;
+    position: sticky;
+    top:0;
+}
+section table tr{
+    height: 30px;
+}
+section table tr th,
+section table tr td{
+    border: 1px solid;
+}
+section table tr:nth-child(even){
+    background-color: rgb(226, 236, 241);
+}
